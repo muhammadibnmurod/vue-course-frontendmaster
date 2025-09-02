@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Avatar: The Last Airbender</title>
+</head>
+<body>
+<div id="app">
+    <p v-if="characterSet.length === 0">There are no caracters </p>
+    <ul v-else-if="characterSet.length % 2 === 0">
+        <li v-for="character in characterSet">{{  character.name  }}</li>
+    </ul>
+    <p>
+        <span v-for="(character, index) in characterSet">{{ character.name }}{{ index === character.length - 1 ? ' ': ', ' }} </span>
+    </p>
+    <p v-else>There are odd characters</p>
+</div>
+
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+    Vue.createApp({
+        data: () => ({
+            characterSet: [
+                {name: 'Aang'},
+                {name: 'Zuko'},
+                {name: 'Toph'},
+                {name: 'Katara'},
+            ]
+        })
+    }).mount('#app')
+</script>
+</body>
+</html>

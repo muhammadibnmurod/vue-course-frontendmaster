@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PLayground - The complete Intro to Vue 3</title>
+</head>
+<body>
+    <h1>Flash!</h1>
+    <div id="app">
+        <h1>Count</h1>
+        <p>{{ count }}</p>
+        <button v-on:click="incrementCount">Increment Count</button>
+
+        <div>
+        <label for="incrementAmount">Increment by: </label>
+        <input type="number" v-bind:value="incrementAmount">
+        </div>
+        
+        <hr>
+
+
+        <p v-if="message.length % 2 === 0">Even: {{ message.toUpperCase() }} </p>
+        <p v-else>Odd: {{ message }} </p>
+
+
+        <ul v-for="item in listofNumbers">
+            <li >
+                {{ item.id }}
+                <ul>
+                    <li v-for="number in item.list">{{ number }}</li>
+                </ul>
+            </li>
+        </ul>
+
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+       const { createApp } = Vue
+
+
+       const app = createApp({
+           data: function () {
+               return {
+                   count: 10,
+                   incrementAmount: 8,
+                   message: 'Hello It Works',
+                   listofNumbers: [
+                       {name: 1, id: '9aefd30b-6864-4a30-b552-f965078bd9f6', list: [1, 2, 3]},
+                       {name: 2, id: 'd6508411-2bc4-4440-8f11-adeca11a50c9', list: [1, 2, 3]},
+                       {name: 3, id: '51047710-7791-486d-9998-21334b8c7696', list: [1, 2, 3]},
+                       {name: 4, id: 'd61aeca9-809f-4deb-908b-3d6f788fc781', list: [1, 2, 3]},
+                       {name: 5, id: '740cc91a-2f1e-4fb7-934c-cec64a5f2f12', list: [1, 2, 3]}
+                   ],
+               }
+           },
+           methods: {
+               incrementCount() {
+                   this.count += this.incrementAmount
+               }
+           }
+       })
+
+       app.mount('#app')
+    </script>
+</body>
+</html>
